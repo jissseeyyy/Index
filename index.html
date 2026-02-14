@@ -1,0 +1,1028 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Bhavya 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@400;700&family=Great+Vibes&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #FFE4E9 0%, #FFB6C1 25%, #FF69B4 50%, #FF1493 75%, #C71585 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Floating chocolates */
+        .chocolate-float {
+            position: fixed;
+            font-size: 3rem;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatChocolate 4s ease-in-out infinite;
+        }
+
+        @keyframes floatChocolate {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-40px) rotate(20deg); }
+        }
+
+        /* Decorative elements */
+        .decoration {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bow {
+            font-size: 3.5rem;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 5px 10px rgba(255, 105, 180, 0.5));
+        }
+
+        .heart {
+            font-size: 2rem;
+            animation: heartPulse 2s ease-in-out infinite;
+        }
+
+        .sparkle {
+            font-size: 2rem;
+            animation: twinkle 1.5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(15deg); }
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Chocolate transition overlay */
+        .chocolate-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(139, 69, 19, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .chocolate-transition.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .chocolate-transition-emoji {
+            font-size: 10rem;
+            animation: spinChocolate 0.8s ease;
+        }
+
+        @keyframes spinChocolate {
+            from { transform: scale(0) rotate(0deg); }
+            to { transform: scale(1) rotate(360deg); }
+        }
+
+        .container {
+            text-align: center;
+            max-width: 650px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 50px 40px;
+            border-radius: 40px;
+            box-shadow: 0 30px 80px rgba(255, 20, 147, 0.4);
+            border: 5px solid #FF1493;
+        }
+
+        .container::before {
+            content: '🎀';
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 4rem;
+            filter: drop-shadow(0 5px 15px rgba(255, 20, 147, 0.6));
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            color: #C71585;
+            margin-bottom: 20px;
+            font-weight: 700;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .subtext {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #FF1493;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeIn 1s ease 2s forwards;
+            font-weight: 600;
+        }
+
+        .romantic-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: #8B4567;
+            margin: 20px 0;
+            line-height: 1.8;
+            opacity: 0;
+            animation: fadeIn 1s ease 2s forwards;
+        }
+
+        .gif-container {
+            width: 100%;
+            max-width: 380px;
+            height: 380px;
+            margin: 0 auto 30px;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(255, 20, 147, 0.5);
+            border: 5px solid #FF69B4;
+            opacity: 0;
+            animation: fadeIn 1s ease 2s forwards;
+        }
+
+        .gif-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .continue-btn {
+            padding: 20px 60px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #FF1493 0%, #FF69B4 100%);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.5);
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeIn 1s ease 2s forwards;
+            margin-top: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .continue-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.7);
+        }
+
+        /* Brainrot Quiz */
+        .brainrot-quiz {
+            margin: 30px 0;
+            padding: 25px;
+            background: linear-gradient(135deg, #FFE4E9 0%, #FFB6C1 100%);
+            border-radius: 20px;
+            border: 3px solid #FF69B4;
+        }
+
+        .brainrot-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .brainrot-option {
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: 3px solid #FF1493;
+            border-radius: 15px;
+            background: white;
+            color: #8B4567;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        .brainrot-option:hover {
+            background: #FFE4E9;
+            transform: scale(1.05);
+        }
+
+        .brainrot-option.correct {
+            background: #90EE90;
+            border-color: #228B22;
+        }
+
+        /* Name Game */
+        .name-game {
+            margin: 30px 0;
+            padding: 25px;
+            background: linear-gradient(135deg, #FFE4E9 0%, #FFB6C1 100%);
+            border-radius: 20px;
+            border: 3px solid #FF69B4;
+        }
+
+        .name-input {
+            padding: 15px 25px;
+            font-size: 1.3rem;
+            border: 3px solid #FF1493;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+
+        .name-input:focus {
+            outline: none;
+            box-shadow: 0 0 20px rgba(255, 20, 147, 0.5);
+        }
+
+        /* Mini Game Styles */
+        .game-container {
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #FFE4E9 0%, #FFB6C1 100%);
+            border-radius: 20px;
+            border: 3px solid #FF69B4;
+        }
+
+        .hearts-game {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .heart-btn {
+            font-size: 3rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s;
+            filter: grayscale(100%);
+            position: relative;
+            z-index: 10;
+        }
+
+        .heart-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .heart-btn.clicked {
+            filter: grayscale(0%);
+            animation: heartBounce 0.5s ease;
+        }
+
+        @keyframes heartBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.5); }
+        }
+
+        .puzzle-game {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            max-width: 300px;
+            margin: 20px auto;
+        }
+
+        .puzzle-piece {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #FF69B4, #FF1493);
+            border: 3px solid white;
+            border-radius: 15px;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        .puzzle-piece:hover {
+            transform: scale(1.05);
+        }
+
+        .puzzle-piece.revealed {
+            background: linear-gradient(135deg, #FFB6C1, #FFC0CB);
+        }
+
+        /* Valentine Question Page */
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            position: relative;
+            min-height: 250px;
+            margin-top: 30px;
+        }
+
+        .yes-btn {
+            padding: 25px 80px;
+            font-size: 2.2rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #FF1493 0%, #FF69B4 100%);
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 20px 50px rgba(255, 20, 147, 0.6);
+            transition: all 0.3s ease;
+            animation: heartbeat 1.5s infinite;
+            z-index: 100;
+            position: relative;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.15);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.08); }
+            50% { transform: scale(1); }
+        }
+
+        .no-btn {
+            padding: 18px 50px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            background: #F5F5F5;
+            color: #666;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            z-index: 50;
+            position: relative;
+        }
+
+        .no-btn:hover {
+            background: #E8E8E8;
+            transform: scale(1.05);
+        }
+
+        .no-btn.dusting {
+            animation: dustDisappear 1s ease forwards;
+        }
+
+        @keyframes dustDisappear {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); filter: blur(5px); }
+            100% { opacity: 0; transform: scale(0.2); filter: blur(10px); }
+        }
+
+        /* Dust particles */
+        .dust-particle {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: #999;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: dustFloat 1s ease forwards;
+            z-index: 1001;
+        }
+
+        @keyframes dustFloat {
+            to {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* Thanos - PNG CUTOUT */
+        .thanos-container {
+            position: fixed;
+            bottom: 0;
+            left: -450px;
+            width: 350px;
+            height: 400px;
+            z-index: 10000;
+            transition: left 0.8s ease-out;
+        }
+
+        .thanos-container.show-left {
+            left: 20px;
+        }
+
+        .thanos-side {
+            position: fixed;
+            right: -400px;
+            bottom: 50px;
+            width: 300px;
+            height: 350px;
+            z-index: 10000;
+            transition: right 0.8s ease-out;
+        }
+
+        .thanos-side.show {
+            right: 20px;
+        }
+
+        .thanos-container img, .thanos-side img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+        }
+
+        .speech-bubble {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 18px 30px;
+            border-radius: 25px;
+            border: 4px solid #FF1493;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #8B4567;
+            max-width: 280px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            animation: bounce 0.5s ease;
+            z-index: 10001;
+            display: none;
+        }
+
+        .speech-bubble.show {
+            display: block;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 25px solid white;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-15px); }
+        }
+
+        /* Success Screen */
+        .success-container {
+            animation: zoomIn 0.8s ease;
+        }
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.7) rotate(-5deg); }
+            to { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        .success-title {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(3.5rem, 10vw, 6rem);
+            color: #FF1493;
+            margin-bottom: 20px;
+            animation: wiggle 1s ease infinite;
+            text-shadow: 3px 3px 10px rgba(255, 20, 147, 0.5);
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-8deg); }
+            50% { transform: rotate(8deg); }
+        }
+
+        .success-message {
+            font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+            color: #C71585;
+            margin: 15px 0;
+            font-weight: 600;
+        }
+
+        .chocolate-promise {
+            margin-top: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #8B4513 0%, #6B3410 100%);
+            border-radius: 25px;
+            color: white;
+            animation: slideUp 0.8s ease 1s forwards;
+            opacity: 0;
+            border: 3px solid #D2691E;
+        }
+
+        @keyframes slideUp {
+            to { opacity: 1; transform: translateY(0); }
+            from { transform: translateY(30px); }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            .gif-container {
+                max-width: 300px;
+                height: 300px;
+            }
+            .thanos-container {
+                width: 250px;
+                height: 320px;
+            }
+            .thanos-side {
+                width: 220px;
+                height: 280px;
+            }
+            .speech-bubble {
+                font-size: 1rem;
+                padding: 15px 20px;
+                max-width: 200px;
+            }
+            .bow {
+                font-size: 2.5rem;
+            }
+            .chocolate-float {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorations -->
+    <div class="decoration bow" style="top: 5%; left: 8%;">🎀</div>
+    <div class="decoration bow" style="top: 10%; right: 10%;">🎀</div>
+    <div class="decoration bow" style="top: 40%; left: 5%;">🎀</div>
+    <div class="decoration bow" style="bottom: 15%; left: 12%;">🎀</div>
+    <div class="decoration bow" style="bottom: 20%; right: 8%;">🎀</div>
+    <div class="decoration bow" style="top: 70%; right: 15%;">🎀</div>
+    
+    <div class="decoration heart" style="top: 15%; left: 15%;">💕</div>
+    <div class="decoration heart" style="top: 25%; right: 18%;">💖</div>
+    <div class="decoration heart" style="top: 50%; left: 10%;">💗</div>
+    <div class="decoration heart" style="bottom: 30%; right: 12%;">💓</div>
+    <div class="decoration heart" style="bottom: 45%; left: 18%;">💝</div>
+    
+    <div class="decoration sparkle" style="top: 30%; left: 20%;">✨</div>
+    <div class="decoration sparkle" style="top: 60%; right: 22%;">✨</div>
+    <div class="decoration sparkle" style="bottom: 25%; left: 25%;">✨</div>
+    
+    <!-- Floating chocolates -->
+    <div class="chocolate-float" style="top: 12%; right: 8%;">🍫</div>
+    <div class="chocolate-float" style="top: 35%; left: 7%; animation-delay: 1s;">🍫</div>
+    <div class="chocolate-float" style="bottom: 25%; right: 15%; animation-delay: 2s;">🍫</div>
+    <div class="chocolate-float" style="top: 55%; right: 12%; animation-delay: 0.5s;">🍫</div>
+    <div class="chocolate-float" style="bottom: 40%; left: 10%; animation-delay: 1.5s;">🍫</div>
+
+    <!-- Chocolate Transition -->
+    <div class="chocolate-transition" id="chocolateTransition">
+        <div class="chocolate-transition-emoji">🍫</div>
+    </div>
+
+    <div class="container" id="app"></div>
+
+    <!-- Thanos PNG Cutout -->
+    <div class="thanos-container" id="thanosLeft">
+        <div class="speech-bubble" id="speechBubbleLeft"></div>
+        <img src="https://i.imgur.com/0qfSmM1.png" alt="Thanos Cutout">
+    </div>
+
+    <div class="thanos-side" id="thanosRight">
+        <img src="https://i.imgur.com/0qfSmM1.png" alt="Thanos Peeking">
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let stage = 0;
+        let noClickCount = 0;
+
+        const stages = [
+            {
+                question: "Bhavya, I have something special for you...",
+                subtext: "Click to continue 💕",
+                gif: "https://media.tenor.com/gUiu1zyxfzYAAAAC/coffee-heart.gif",
+                type: "intro"
+            },
+            {
+                question: "But first, a little challenge...",
+                subtext: "What's my name? 😏",
+                type: "nameGame"
+            },
+            {
+                question: "Time for some brainrot! 🧠",
+                subtext: "What's my favorite brainrot? 😎",
+                type: "brainrotQuiz"
+            },
+            {
+                question: "Your eyes...",
+                romantic: "They're like the ocean - deep, mesmerizing, and I could get lost in them forever 🌊✨",
+                gif: "https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUyeTlhcWVlamt3cnpycTZjOGExb3c3enZ3bmw4M3h5N24wanNhcWFyNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/t8xgPfC5oNIRMrNooe/giphy.gif",
+                type: "romantic"
+            },
+            {
+                question: "Quick Game!",
+                subtext: "Click all the hearts to unlock the next message 💕",
+                type: "game1"
+            },
+            {
+                question: "You shine like a diamond...",
+                romantic: "Rare, precious, and absolutely stunning. No gem in this world compares to you 💎",
+                gif: "https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUyazFrZXd0MXA0dG8weDR5cWIxeDJlc2k5Zjg2bGkwYngwZnBwb2o4YSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/mRvzQIDr0gHCz82SV0/giphy.gif",
+                type: "romantic"
+            },
+            {
+                question: "Are you a cat?",
+                subtext: "Because you're absolutely purr-fect! 😻",
+                gif: "https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUyMXl1bnl3bWwzc3JtN215dGh4cjNxd2FwcW95NWljZGVraW1teDg0cyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/paf7IOKOacbzPinHQC/giphy.gif",
+                type: "rizz"
+            },
+            {
+                question: "Puzzle Time!",
+                subtext: "Reveal all the pieces to continue 🧩",
+                type: "game2"
+            },
+            {
+                question: "Every moment with you...",
+                romantic: "Feels like magic - you turn ordinary days into fairy tales ✨🌹",
+                gif: "https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUybm5vcm56ZWoyYjgweWJ5OWlka2hsM2NlZDdqcTAyOHNsd3lhY3EwdCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/26BRuYXWpqOoIFnzO/giphy.gif",
+                type: "romantic"
+            },
+            {
+                question: "About the chocolates...",
+                subtext: "I couldn't get you Dairy Milk today, but I promise you'll get a whole box soon! 🍫💝",
+                gif: "https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUyNDlnanV5ZTUxOW5iamg2ZWh3amFyc2xiYmt2NzhvdTRpZTY4NmRjNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif",
+                type: "apology"
+            },
+            {
+                question: "So, Bhavya... 💕",
+                subtext: "Will you be my Valentine?",
+                gif: "https://ik.imagekit.io/iutgitpcoh/1770612989789.png?updatedAt=1770613209060",
+                type: "question"
+            }
+        ];
+
+        function startMusic() {
+            const music = document.getElementById('bgMusic');
+            music.volume = 0.3;
+            music.play().catch(e => console.log("Music blocked"));
+        }
+
+        function playFahhhSound() {
+            // REAL VIRAL FAHHHH SOUND
+            const fahSound = new Audio('https://www.myinstants.com/media/sounds/pog-sound-effect.mp3');
+            fahSound.volume = 100;
+            fahSound.play();
+        }
+
+        function showChocolateTransition(callback) {
+            const transition = document.getElementById('chocolateTransition');
+            transition.classList.add('active');
+            
+            setTimeout(() => {
+                transition.classList.remove('active');
+                if (callback) callback();
+            }, 1000);
+        }
+
+        function renderStage() {
+            const app = document.getElementById('app');
+            const currentStage = stages[stage];
+
+            if (currentStage.type === "nameGame") {
+                renderNameGame();
+            } else if (currentStage.type === "brainrotQuiz") {
+                renderBrainrotQuiz();
+            } else if (currentStage.type === "game1") {
+                renderGame1();
+            } else if (currentStage.type === "game2") {
+                renderGame2();
+            } else if (currentStage.type === "question") {
+                renderQuestion();
+            } else {
+                app.innerHTML = `
+                    <h1>${currentStage.question}</h1>
+                    ${currentStage.romantic ? `<p class="romantic-text">${currentStage.romantic}</p>` : ''}
+                    ${currentStage.subtext ? `<p class="subtext">${currentStage.subtext}</p>` : ''}
+                    ${currentStage.gif ? `
+                        <div class="gif-container">
+                            <img src="${currentStage.gif}" alt="Valentine">
+                        </div>
+                    ` : ''}
+                    <button class="continue-btn" onclick="nextStage()">Continue 💕</button>
+                `;
+            }
+        }
+
+        function renderNameGame() {
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <h1>But first, a little challenge... 😏</h1>
+                <p class="subtext">What's my name?</p>
+                <div class="name-game">
+                    <input type="text" class="name-input" id="nameInput" placeholder="Type my name..." autocomplete="off">
+                </div>
+                <button class="continue-btn" onclick="checkName()">Check Answer</button>
+            `;
+        }
+
+        function checkName() {
+            const input = document.getElementById('nameInput').value.trim().toLowerCase();
+            
+            if (input === "jis") {
+                nextStage();
+            } else {
+                playFahhhSound();
+                alert("FAHHHH! Wrong answer! Try again 😂");
+            }
+        }
+
+        function renderBrainrotQuiz() {
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <h1>Time for some brainrot! 🧠</h1>
+                <p class="subtext">What's my favorite brainrot? 😎</p>
+                <div class="brainrot-quiz">
+                    <div class="brainrot-options">
+                        <button class="brainrot-option" onclick="checkBrainrot(this, false)">Skibidi Toilet 🚽</button>
+                        <button class="brainrot-option" onclick="checkBrainrot(this, false)">Ohio Memes 💀</button>
+                        <button class="brainrot-option" onclick="checkBrainrot(this, true)">Sigma Grindset 😎💪</button>
+                        <button class="brainrot-option" onclick="checkBrainrot(this, false)">Fanum Tax 🍔</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function checkBrainrot(btn, isCorrect) {
+            if (isCorrect) {
+                btn.classList.add('correct');
+                setTimeout(() => nextStage(), 1000);
+            } else {
+                playFahhhSound();
+                alert("FAHHHH! Wrong answer! 😂");
+            }
+        }
+
+        function renderGame1() {
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <h1>Quick Game! 🎮</h1>
+                <p class="subtext">Click all 5 hearts to continue! 💕</p>
+                <div class="game-container">
+                    <div class="hearts-game">
+                        <button class="heart-btn" onclick="clickHeart(this)">💔</button>
+                        <button class="heart-btn" onclick="clickHeart(this)">💔</button>
+                        <button class="heart-btn" onclick="clickHeart(this)">💔</button>
+                        <button class="heart-btn" onclick="clickHeart(this)">💔</button>
+                        <button class="heart-btn" onclick="clickHeart(this)">💔</button>
+                    </div>
+                </div>
+                <button class="continue-btn" id="game1Continue" onclick="nextStage()" style="opacity: 0.3; pointer-events: none;">Continue 💕</button>
+            `;
+        }
+
+        function clickHeart(btn) {
+            btn.textContent = '💖';
+            btn.classList.add('clicked');
+            btn.style.pointerEvents = 'none';
+            
+            const allHearts = document.querySelectorAll('.heart-btn');
+            const allClicked = Array.from(allHearts).every(h => h.classList.contains('clicked'));
+            
+            if (allClicked) {
+                const continueBtn = document.getElementById('game1Continue');
+                continueBtn.style.opacity = '1';
+                continueBtn.style.pointerEvents = 'auto';
+            }
+        }
+
+        function renderGame2() {
+            const app = document.getElementById('app');
+            const emojis = ['😻', '💕', '🎀', '✨', '💝', '🌹', '💖', '🍫', '😍'];
+            app.innerHTML = `
+                <h1>Puzzle Time! 🧩</h1>
+                <p class="subtext">Click all pieces to reveal the surprise!</p>
+                <div class="game-container">
+                    <div class="puzzle-game">
+                        ${emojis.map(emoji => `<button class="puzzle-piece" onclick="revealPiece(this)">${emoji}</button>`).join('')}
+                    </div>
+                </div>
+                <button class="continue-btn" id="game2Continue" onclick="nextStage()" style="opacity: 0.3; pointer-events: none;">Continue 💕</button>
+            `;
+        }
+
+        function revealPiece(btn) {
+            btn.classList.add('revealed');
+            
+            const allPieces = document.querySelectorAll('.puzzle-piece');
+            const allRevealed = Array.from(allPieces).every(p => p.classList.contains('revealed'));
+            
+            if (allRevealed) {
+                const continueBtn = document.getElementById('game2Continue');
+                continueBtn.style.opacity = '1';
+                continueBtn.style.pointerEvents = 'auto';
+            }
+        }
+
+        function renderQuestion() {
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <h1>So, Bhavya... 💕</h1>
+                <p class="subtext">Will you be my Valentine?</p>
+                <div class="gif-container">
+                    <img src="https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUyYTQwd3lsdWhpcmNqeTE0MGlqbHh2N25iYWFkbm9jcTAzNGdhZ2V2cyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/XYEEvoX0Ub69ZgN9ai/giphy.gif" alt="Valentine">
+                </div>
+                <div class="buttons-container">
+                    <button class="yes-btn" onclick="handleYes()">YES! 💝</button>
+                    <button class="no-btn" id="noBtn" onclick="handleNoClick()">No</button>
+                </div>
+            `;
+        }
+
+        function handleNoClick() {
+            const thanosLeft = document.getElementById('thanosLeft');
+            const speechBubbleLeft = document.getElementById('speechBubbleLeft');
+            const noBtn = document.getElementById('noBtn');
+
+            // PLAY FAHHHH SOUND
+            playFahhhSound();
+
+            // Confetti
+            confetti({
+                particleCount: 150,
+                spread: 180,
+                origin: { y: 0.6 },
+                colors: ['#FFB6C1', '#FFC0CB', '#FF69B4', '#FFE4E1', '#FF1493']
+            });
+
+            if (noClickCount === 0) {
+                speechBubbleLeft.textContent = "Are you gonna click that? 🤨";
+                speechBubbleLeft.classList.add('show');
+                thanosLeft.classList.add('show-left');
+                noClickCount++;
+                
+                setTimeout(() => {
+                    thanosLeft.classList.remove('show-left');
+                    speechBubbleLeft.classList.remove('show');
+                }, 5000);
+            } else if (noClickCount === 1) {
+                speechBubbleLeft.textContent = "Nuh uhhh! 👎";
+                speechBubbleLeft.classList.add('show');
+                thanosLeft.classList.add('show-left');
+                
+                setTimeout(() => {
+                    thanosLeft.querySelector('img').src = "https://i.imgur.com/VYzEXQj.png";
+                    speechBubbleLeft.textContent = "*SNAP* 🫰✨";
+                    
+                    setTimeout(() => {
+                        createDustEffect(noBtn);
+                        noBtn.classList.add('dusting');
+                        
+                        setTimeout(() => {
+                            speechBubbleLeft.textContent = "I've done what he told me. Byeee! 👋";
+                            
+                            setTimeout(() => {
+                                thanosLeft.classList.remove('show-left');
+                                noBtn.style.display = 'none';
+                                speechBubbleLeft.classList.remove('show');
+                            }, 5000);
+                        }, 1000);
+                    }, 1000);
+                }, 100);
+                
+                noClickCount++;
+            }
+        }
+
+        function createDustEffect(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            for (let i = 0; i < 30; i++) {
+                const dust = document.createElement('div');
+                dust.className = 'dust-particle';
+                dust.style.left = centerX + 'px';
+                dust.style.top = centerY + 'px';
+                dust.style.setProperty('--tx', (Math.random() - 0.5) * 200 + 'px');
+                dust.style.setProperty('--ty', (Math.random() - 0.5) * 200 + 'px');
+                document.body.appendChild(dust);
+                
+                setTimeout(() => dust.remove(), 1000);
+            }
+        }
+
+        function handleYes() {
+            const duration = 6000;
+            const end = Date.now() + duration;
+            const colors = ['#FFB6C1', '#FFC0CB', '#FF69B4', '#FFE4E1', '#FF1493', '#C71585'];
+
+            (function frame() {
+                confetti({
+                    particleCount: 7,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 7,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            setTimeout(() => {
+                document.getElementById('thanosRight').classList.add('show');
+            }, 1500);
+
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <div class="success-container">
+                    <h1 class="success-title">YAAAASSS! 🎉</h1>
+                    <div class="gif-container">
+                        <img src="https://ik.imagekit.io/iutgitpcoh/1770612989789.png" alt="Celebration">
+                    </div>
+                    <p class="success-message">🎊 YOU SAID YES! 🎊</p>
+                    <p class="success-message">I'm literally the happiest person alive right now! 😭✨</p>
+                    <p class="success-message">Even Thanos couldn't stop this! 💪💕</p>
+                    <div class="chocolate-promise">
+                        <p style="font-size: 1.4rem; margin-bottom: 12px;">🍫 DAIRY MILK PROMISE 🍫</p>
+                        <p style="font-size: 1.05rem;">I know I couldn't get chocolates TODAY...</p>
+                        <p style="font-size: 1.2rem; font-weight: 700; margin: 12px 0;">But a WHOLE BOX of Dairy Milk is coming VERY soon!</p>
+                        <p style="font-size: 0.95rem;">Because you deserve ALL the sweetness in the world! 💝</p>
+                    </div>
+                    <p class="success-message" style="margin-top: 25px;">Happy Valentine's Day, my Diamond! 💎🌹</p>
+                    <p style="color: #FF1493; font-size: 1.1rem; margin-top: 15px;">(Screenshot this! 📸😄)</p>
+                </div>
+            `;
+        }
+
+        function nextStage() {
+            showChocolateTransition(() => {
+                stage++;
+                if (stage === 1) {
+                    startMusic();
+                }
+                renderStage();
+            });
+        }
+
+        renderStage();
+    </script>
+</body>
+</html>
